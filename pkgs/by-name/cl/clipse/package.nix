@@ -2,20 +2,30 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  pkg-config,
+  libXi,
+  libXtst,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "clipse";
-  version = "1.1.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "savedra1";
     repo = "clipse";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-yUkHT7SZT7Eudvk1n43V+WGWqUKtXaV+p4ySMK/XzQw=";
+    hash = "sha256-iDMHEhYuxspBYG54WivnVj2GfMxAc5dcrjNxtAMhsck=";
   };
 
-  vendorHash = "sha256-+9uoB/1g4qucdM8RJRs+fSc5hpcgaCK0GrUOFgHWeKo=";
+  vendorHash = "sha256-LxwST4Zjxq6Fwc47VeOdv19J3g/DHZ7Fywp2ZvVR06I=";
+  proxyVendor = true;
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    libXi
+    libXtst
+  ];
 
   meta = {
     description = "Useful clipboard manager TUI for Unix";
